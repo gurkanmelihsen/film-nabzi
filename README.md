@@ -1,8 +1,8 @@
+Türkçe | [English](README.en.md)
+
 # Film Nabzı
 
 Türkçe ve İngilizce film yorumlarının olumlu mu olumsuz mu olduğunu tahmin eden web uygulaması. Kararı hangi kelimelerin etkilediğini de gösterir.
-
-*A Flask web app that predicts the sentiment of Turkish and English film reviews and shows which words drove the decision. The code and interface are in Turkish.*
 
 ![Canlı tahmin ekranı. Örnek yorum yüzde 86 olasılıkla olumlu bulunmuş; olumluya çeken kelimeler yeşil, olumsuza çekenler kırmızı.](gorseller/rontgen.png)
 
