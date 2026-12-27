@@ -1,0 +1,120 @@
+{% extends "temel.html" %}
+{% block baslik %}Altyapı{% endblock %}
+{% macro deger(v, ek='') %}{% if v is none or v == '' %}<span class="okunamadi">okunamadı</span>{% else %}{{ v }}{{ ek }}{% endif %}{% endmacro %}
+{% block icerik %}
+<div class="ust-yazi">Yönetici</div>
+<h1>Altyapı</h1>
+<p class="alt">Bu sayfa her açılışta container'ın içinden canlı okunur. Container kendi çekirdeğine sahip olmadığı için
+  çekirdek, CPU ve bellek bilgisi üzerinde çalıştığı Ubuntu sanal makinesine aittir; sınırları ise Docker koyar.</p>
+
+<div class="katmanlar">
+  <section class="katman k-fiziksel" data-belir>
+    <div class="katman-ad"><span class="katman-no">1</span> Fiziksel makine</div>
+    <div class="katman-ic">
+      <div><b>Windows 11</b> <span class="kucuk">· hipervizör: Oracle VirtualBox</span></div>
+      <div class="kucuk">Sanal makinenin donanımı içeriden şöyle görünüyor:
+        <code>{{ deger(b.fiziksel.hipervizor) }}</code> / <code>{{ deger(b.fiziksel.uretici) }}</code>
+        {% if b.fiziksel.hipervizor == 'VirtualBox' %}<span class="etiket olumlu">VirtualBox doğrulandı</span>{% endif %}</div>
+    </div>
+  </section>
+
+  <section class="katman k-vm" data-belir>
+    <div class="katman-ad"><span class="katman-no">2</span> Sanal makine</div>
+    <div class="katman-ic">
+      <div><b>{{ deger(b.vm.isletim_sistemi) }}</b> <span class="kucuk">· çekirdek {{ deger(b.vm.cekirdek) }} ({{ b.vm.mimari }})</span></div>
+      <dl class="degerler">
+        <dt>vCPU</dt><dd>{{ deger(b.vm.cpu) }}</dd>
+        <dt>Bellek</dt><dd>{{ deger(b.vm.bellek) }}</dd>
+        <dt>Açık kalma süresi</dt><dd>{{ deger(b.vm.acik_kalma) }}</dd>
+        <dt>Ağ</dt><dd>NAT (port yönlendirme 8080 → 8080) ve Host-Only (192.168.56.101)</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section class="katman k-docker" data-belir>
+    <div class="katman-ad"><span class="katman-no">3</span> Docker container</div>
+    <div class="katman-ic">
+      <div><b>{{ deger(b.container.imaj) }}</b> <span class="kucuk">· {{ deger(b.container.isletim_sistemi) }}</span></div>
+      <dl class="degerler">
+        <dt>Container kimliği</dt><dd><code>{{ deger(b.container.kimlik) }}</code></dd>
+        <dt>Container IP</dt><dd><code>{{ deger(b.container.ip) }}</code> <span class="kucuk">(Docker köprü ağı)</span></dd>
+        <dt>Çalışma süresi</dt><dd>{{ deger(b.container.acik_kalma) }}</dd>
+        <dt>CPU sınırı</dt><dd>{% if b.container.cpu_siniri %}{{ b.container.cpu_siniri|round(1) }} çekirdek <span class="kucuk">(VM'de {{ b.vm.cpu }} var)</span>{% else %}sınırsız{% endif %}</dd>
+        <dt>Bellek</dt><dd>{{ deger(b.container.bellek_kullanim) }} / {{ deger(b.container.bellek_siniri) }}
+          {% if b.container.bellek_orani %}<div class="doluluk"><span style="width: {{ (b.container.bellek_orani * 100)|round(1) }}%"></span></div>{% endif %}</dd>
+        <dt>Kullanıcı</dt><dd>uid {{ b.container.kullanici }}</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section class="canli-kaynak" id="canli-kaynak" data-adres="{{ url_for('admin.altyapi_olcum') }}" data-belir>
+    <div class="canli-kaynak-ust">
+      <span class="ust-yazi">Container'ın canlı kaynak kullanımı</span>
+      <span class="kucuk" data-olcum="durum">Ölçülüyor…</span>
+    </div>
+    <div class="grafikler">
+      <figure class="grafik">
+        <figcaption><span>CPU</span><b data-olcum="cpu">–</b></figcaption>
+        <div class="grafik-kutu">
+          <svg viewBox="0 0 300 90" preserveAspectRatio="none" aria-hidden="true">
+            <line class="sinir" x1="0" x2="300" y1="6" y2="6"/><path class="alan"/><path class="cizgi"/></svg>
+          <span class="eksen eksen-ust"></span><span class="eksen eksen-alt"></span>
+        </div>
+        <div class="grafik-alt kucuk"><span>son 2 dakika</span><span data-olcum="cpu-sinir"></span></div>
+      </figure>
+      <figure class="grafik">
+        <figcaption><span>Bellek</span><b data-olcum="bellek">–</b></figcaption>
+        <div class="grafik-kutu">
+          <svg viewBox="0 0 300 90" preserveAspectRatio="none" aria-hidden="true">
+            <line class="sinir" x1="0" x2="300" y1="6" y2="6"/><path class="alan"/><path class="cizgi"/></svg>
+          <span class="eksen eksen-ust"></span><span class="eksen eksen-alt"></span>
+        </div>
+        <div class="grafik-alt kucuk"><span>son 2 dakika</span><span data-olcum="bellek-sinir"></span></div>
+      </figure>
+    </div>
+    <p class="kucuk grafik-not">Değerler 2 saniyede bir container'ın cgroup dosyalarından okunur. Grafiğin tavanı son 2 dakikadaki
+      değerlere göre kendini ayarlar (köşede yazar); Docker'ın koyduğu sınır altta yazılıdır, değer sınıra yaklaşırsa
+      kesikli çizgiyle görünür. Başka bir sekmede yorum yazıp canlı tahmini çalıştırın; CPU çizgisi kıpırdar.</p>
+  </section>
+
+  <section class="katman k-uygulama" data-belir>
+    <div class="katman-ad"><span class="katman-no">4</span> Uygulama</div>
+    <div class="katman-ic">
+      <div><b>Flask + gunicorn</b> <span class="kucuk">· Python {{ b.uygulama.python }} · işçi süreci {{ deger(b.container.surec_acik_kalma) }} önce başladı</span></div>
+      <dl class="degerler">
+        {% for p, v in b.uygulama.paketler.items() %}<dt>{{ p }}</dt><dd>{{ deger(v) }}</dd>{% endfor %}
+        <dt>Bu sayfaya erişim</dt><dd><code>{{ b.uygulama.erisim }}</code>
+          <span class="kucuk">{% if b.uygulama.erisim.startswith('192.168.56.') %}(Host-Only ağ üzerinden){% elif b.uygulama.erisim.startswith(('localhost', '127.0.0.1')) %}(NAT port yönlendirme üzerinden){% endif %}</span></dd>
+      </dl>
+    </div>
+  </section>
+</div>
+
+<h2>Depolama</h2>
+<div class="iki-sutun">
+  <div class="tablo-kap">
+    <table>
+      <tr><th>Bağlama noktası</th><th>İçerik</th><th>Mod</th></tr>
+      {% for m in b.depolama.baglamalar %}
+      <tr><td><code>{{ m.yol }}</code></td><td>{{ m.aciklama }}</td><td>{{ m.mod }}</td></tr>
+      {% else %}
+      <tr><td colspan="3" class="kucuk">Bağlama bilgisi okunamadı.</td></tr>
+      {% endfor %}
+    </table>
+  </div>
+  <div class="tablo-kap">
+    <table>
+      <tr><th>Veri</th><th class="sayi-h">Değer</th></tr>
+      <tr><td>Veritabanı (SQLite)</td><td class="sayi-h">{{ deger(b.depolama.veritabani) }}</td></tr>
+      <tr><td>Volume'de boş alan</td><td class="sayi-h">{{ deger(b.depolama.disk_bos) }} / {{ deger(b.depolama.disk_toplam) }}</td></tr>
+      <tr><td>Filmler / yorumlar</td><td class="sayi-h">{{ b.sayilar.film or 0 }} / {{ b.sayilar.yorum or 0 }}</td></tr>
+      <tr><td>Kullanıcı yorumları</td><td class="sayi-h">{{ b.sayilar.kullanici or 0 }}</td></tr>
+      <tr><td>Afişler</td><td class="sayi-h">{{ b.depolama.afis_adet }} dosya · {{ deger(b.depolama.afis_boyut) }}</td></tr>
+      {% for m in b.depolama.modeller %}
+      <tr><td><code>{{ m.ad }}</code></td><td class="sayi-h">{{ m.boyut }} · {{ m.tarih }}</td></tr>
+      {% endfor %}
+    </table>
+  </div>
+</div>
+<script src="{{ url_for('static', filename='altyapi.js') }}" defer></script>
+{% endblock %}

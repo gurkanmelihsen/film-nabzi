@@ -1,0 +1,214 @@
+{
+  "tr": {
+    "ayar": {
+      "model": "LogisticRegression",
+      "ozellik": "kelime+harf",
+      "C": 1.0,
+      "sure_sn": 53.6,
+      "dogrulama_makro_f1": 0.6938,
+      "dogrulama_dogruluk": 0.8523
+    },
+    "dogrulama_isaretsiz": {
+      "dogruluk": 0.8523,
+      "makro_f1": 0.6938
+    },
+    "dogrulama_isaretli": {
+      "dogruluk": 0.8532,
+      "makro_f1": 0.6938
+    },
+    "test_isaretli": {
+      "dogruluk": 0.8483,
+      "makro_f1": 0.6922,
+      "sinif_bazinda": {
+        "olumsuz": {
+          "precision": 0.7662,
+          "recall": 0.7707,
+          "f1-score": 0.7684,
+          "destek": 2743
+        },
+        "nötr": {
+          "precision": 0.4643,
+          "recall": 0.3462,
+          "f1-score": 0.3966,
+          "destek": 1089
+        },
+        "olumlu": {
+          "precision": 0.9001,
+          "recall": 0.9233,
+          "f1-score": 0.9115,
+          "destek": 10128
+        }
+      }
+    },
+    "deneme_cumleleri": [
+      {
+        "metin": "Hiç de kötü değildi.",
+        "beklenen": "olumlu",
+        "eski": "olumsuz",
+        "yeni": "olumsuz"
+      },
+      {
+        "metin": "Kötü değildi, beğendim.",
+        "beklenen": "olumlu",
+        "eski": "olumlu",
+        "yeni": "olumlu"
+      },
+      {
+        "metin": "Güzel bir film değildi.",
+        "beklenen": "olumsuz",
+        "eski": "olumlu",
+        "yeni": "olumlu"
+      },
+      {
+        "metin": "İyi değil, hiç beğenmedim.",
+        "beklenen": "olumsuz",
+        "eski": "olumsuz",
+        "yeni": "olumsuz"
+      },
+      {
+        "metin": "Fena değil ama çok iyi de değil.",
+        "beklenen": "nötr",
+        "eski": "nötr",
+        "yeni": "nötr"
+      },
+      {
+        "metin": "Film çok güzeldi, bayıldım.",
+        "beklenen": "olumlu",
+        "eski": "olumlu",
+        "yeni": "olumlu"
+      },
+      {
+        "metin": "Oyunculuk iyiydi ama senaryo çok kötüydü.",
+        "beklenen": "olumsuz",
+        "eski": "olumsuz",
+        "yeni": "olumsuz"
+      },
+      {
+        "metin": "Sıkıcı değildi, keyifle izledim.",
+        "beklenen": "olumlu",
+        "eski": "olumlu",
+        "yeni": "olumlu"
+      },
+      {
+        "metin": "Abartıldığı kadar iyi değil, ben beğenmedim.",
+        "beklenen": "olumsuz",
+        "eski": "olumsuz",
+        "yeni": "olumsuz"
+      },
+      {
+        "metin": "Berbat bir filmdi.",
+        "beklenen": "olumsuz",
+        "eski": "olumsuz",
+        "yeni": "olumsuz"
+      }
+    ],
+    "deneme_dogru": {
+      "eski": 8,
+      "yeni": 8,
+      "toplam": 10
+    }
+  },
+  "imdb": {
+    "ayar": {
+      "model": "LinearSVC",
+      "ozellik": "kelime",
+      "C": 1.0,
+      "sure_sn": 10.6,
+      "dogrulama_makro_f1": 0.9137,
+      "dogrulama_dogruluk": 0.9137
+    },
+    "dogrulama_isaretsiz": {
+      "dogruluk": 0.9137,
+      "makro_f1": 0.9137
+    },
+    "dogrulama_isaretli": {
+      "dogruluk": 0.9169,
+      "makro_f1": 0.9169
+    },
+    "test_isaretli": {
+      "dogruluk": 0.9125,
+      "makro_f1": 0.9125,
+      "sinif_bazinda": {
+        "olumsuz": {
+          "precision": 0.9084,
+          "recall": 0.9168,
+          "f1-score": 0.9126,
+          "destek": 12360
+        },
+        "olumlu": {
+          "precision": 0.9166,
+          "recall": 0.9082,
+          "f1-score": 0.9124,
+          "destek": 12439
+        }
+      }
+    },
+    "deneme_cumleleri": [
+      {
+        "metin": "I didn't like it.",
+        "beklenen": "olumsuz",
+        "eski": "olumlu",
+        "yeni": "olumlu"
+      },
+      {
+        "metin": "Not bad at all.",
+        "beklenen": "olumlu",
+        "eski": "olumsuz",
+        "yeni": "olumsuz"
+      },
+      {
+        "metin": "It was not good.",
+        "beklenen": "olumsuz",
+        "eski": "olumsuz",
+        "yeni": "olumsuz"
+      },
+      {
+        "metin": "I did not enjoy this movie.",
+        "beklenen": "olumsuz",
+        "eski": "olumsuz",
+        "yeni": "olumsuz"
+      },
+      {
+        "metin": "Never boring, I loved it.",
+        "beklenen": "olumlu",
+        "eski": "olumlu",
+        "yeni": "olumlu"
+      },
+      {
+        "metin": "Not a bad movie, quite enjoyable.",
+        "beklenen": "olumlu",
+        "eski": "olumsuz",
+        "yeni": "olumlu"
+      },
+      {
+        "metin": "The movie was great, I loved it.",
+        "beklenen": "olumlu",
+        "eski": "olumlu",
+        "yeni": "olumlu"
+      },
+      {
+        "metin": "Terrible movie, waste of time.",
+        "beklenen": "olumsuz",
+        "eski": "olumsuz",
+        "yeni": "olumsuz"
+      },
+      {
+        "metin": "The acting was good but the plot was awful.",
+        "beklenen": "olumsuz",
+        "eski": "olumsuz",
+        "yeni": "olumsuz"
+      },
+      {
+        "metin": "I can't recommend it.",
+        "beklenen": "olumsuz",
+        "eski": "olumsuz",
+        "yeni": "olumsuz"
+      }
+    ],
+    "deneme_dogru": {
+      "eski": 7,
+      "yeni": 8,
+      "toplam": 10
+    }
+  }
+}

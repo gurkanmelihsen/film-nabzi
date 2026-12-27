@@ -1,0 +1,18 @@
+{# Bir filmin duygu dağılımı çubuğu. Beklenen: f.yorum, f.olumlu, f.notr, f.olumsuz #}
+{% set t = f.yorum or 0 %}
+{% if t %}
+  <div class="nabiz" role="img" aria-label="{{ f.olumlu or 0 }} olumlu, {{ f.notr or 0 }} nötr, {{ f.olumsuz or 0 }} olumsuz">
+    {% if f.olumlu %}<span class="o" style="width: {{ f.olumlu / t * 100 }}%" data-ipucu="%{{ (f.olumlu / t * 100)|round|int }} olumlu · {{ f.olumlu }} yorum"></span>{% endif %}
+    {% if f.notr %}<span class="n" style="width: {{ f.notr / t * 100 }}%" data-ipucu="%{{ (f.notr / t * 100)|round|int }} nötr · {{ f.notr }} yorum"></span>{% endif %}
+    {% if f.olumsuz %}<span class="s" style="width: {{ f.olumsuz / t * 100 }}%" data-ipucu="%{{ (f.olumsuz / t * 100)|round|int }} olumsuz · {{ f.olumsuz }} yorum"></span>{% endif %}
+  </div>
+  <div class="nabiz-yazi">
+    {# En yüksek oran hangisiyse o yazılır (eşitlikte olumlu > olumsuz > nötr) #}
+    {% set baskin = [((f.olumlu or 0), 'olumlu'), ((f.olumsuz or 0), 'olumsuz'), ((f.notr or 0), 'nötr')]|sort(attribute='0', reverse=true)|first %}
+    <span><b class="{{ baskin[1] }}">%{{ (baskin[0] / t * 100)|round|int }}</b> {{ baskin[1] }}</span>
+    <span>{{ t }} yorum</span>
+  </div>
+{% else %}
+  <div class="nabiz"></div>
+  <div class="nabiz-yazi"><span>Henüz yorum yok</span><span></span></div>
+{% endif %}

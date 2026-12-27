@@ -1,0 +1,28 @@
+# Çalıştırma (VM'de, proje klasöründe):   docker compose up -d --build
+# Durum / kayıtlar:                        docker compose ps   ·   docker compose logs -f web
+services:
+  web:
+    build: .
+    image: film-nabzi:1.0
+    container_name: film-nabzi
+    ports:
+      - "8080:8080"                  # VirtualBox NAT: Windows 127.0.0.1:8080 -> VM 8080
+    env_file:
+      - path: .env                   # ADMIN_KULLANICI, ADMIN_SIFRE (git'e eklenmez)
+        required: false
+    volumes:
+      - veri:/veri                   # SQLite veritabanı ve oturum anahtarı (kalıcı, adlandırılmış volume)
+      - ./modeller:/modeller         # eğitilmiş modeller; yeniden eğitim buraya yazar
+      - ./veri/islenmis:/egitim_verisi:ro   # eğitim/test verisi, salt okunur
+      - ./afisler:/afisler           # Wikipedia'dan indirilen afişler (git'e eklenmez; telif sahiplerine ait)
+      - /etc/os-release:/host/os-release:ro   # Altyapı ekranı: sanal makinenin Ubuntu sürümünü gösterir
+      - /etc/localtime:/etc/localtime:ro     # Saatler VM'in saat diliminde (İstanbul) kaydedilsin; yoksa UTC
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          cpus: "2"
+          memory: 4g
+
+volumes:
+  veri:

@@ -1,0 +1,40 @@
+{% extends "temel.html" %}
+{% block baslik %}Filmler{% endblock %}
+{% block icerik %}
+<h1>Filmler</h1>
+<p class="alt">Kataloğa yeni film ekleyin ya da kaldırın.</p>
+
+<form method="post" class="panel" style="margin-bottom:22px">
+  <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+  <h3>Yeni ekle</h3>
+  <div class="filtre" style="margin:10px 0 0">
+    <input name="ad" placeholder="Ad (zorunlu)" required maxlength="200" aria-label="Ad">
+    <input name="orijinal_ad" placeholder="Orijinal ad" maxlength="200" aria-label="Orijinal ad">
+    <input name="yil" placeholder="Yıl" inputmode="numeric" pattern="[0-9]{4}" style="width:90px" aria-label="Yıl">
+    <input name="turler" placeholder="Türler (Dram, Komedi)" maxlength="200" aria-label="Türler">
+    <input name="yonetmen" placeholder="Yönetmen" maxlength="200" aria-label="Yönetmen">
+    <button>Ekle</button>
+  </div>
+</form>
+
+<div class="tablo-kap">
+<table>
+  <tr><th>Ad</th><th>Yıl</th><th>Türler</th><th>Yönetmen</th><th class="sayi-h">Yorum</th><th></th></tr>
+  {% for f in filmler %}
+  <tr>
+    <td><a href="{{ url_for('kullanici.film', film_id=f.id) }}">{{ f.ad }}</a>
+      {% if f.orijinal_ad and f.orijinal_ad != f.ad %}<div class="kucuk">{{ f.orijinal_ad }}</div>{% endif %}</td>
+    <td>{{ f.yil or '' }}</td><td>{{ f.turler or '' }}</td><td>{{ f.yonetmen or '' }}</td>
+    <td class="sayi-h">{{ f.yorum }}</td>
+    <td>
+      <form method="post" action="{{ url_for('admin.film_sil', film_id=f.id) }}"
+            onsubmit='return confirm({{ ("“" ~ f.ad ~ "” ve tüm yorumları kalıcı olarak silinsin mi?")|tojson }})'>
+        <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+        <button class="tehlike" style="padding:5px 9px;font-size:13px">Sil</button>
+      </form>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+</div>
+{% endblock %}

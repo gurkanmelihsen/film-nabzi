@@ -1,0 +1,254 @@
+{
+  "tr": {
+    "ornek": 3000,
+    "durum_dagilimi_%": {
+      "tamam": 92.2,
+      "belirsiz": 7.6,
+      "kisa": 0.1,
+      "konu_disi": 0.1
+    },
+    "dogruluk_tum_degerlendirilen": 0.8461,
+    "dogruluk_yalniz_emin": 0.8782,
+    "alan_uyarisi_alan_gercek_yorum_%": 3.3,
+    "dil_uyarisi_alan_gercek_yorum_%": 0.0,
+    "dogruluk_belirsizler": 0.4585
+  },
+  "en": {
+    "ornek": 3000,
+    "durum_dagilimi_%": {
+      "tamam": 92.5,
+      "belirsiz": 7.5
+    },
+    "dogruluk_tum_degerlendirilen": 0.9127,
+    "dogruluk_yalniz_emin": 0.9369,
+    "alan_uyarisi_alan_gercek_yorum_%": 0.3,
+    "dil_uyarisi_alan_gercek_yorum_%": 0.2,
+    "dogruluk_belirsizler": 0.615
+  },
+  "elle_denemeler": [
+    {
+      "dil": "tr",
+      "metin": "Film harikaydı, oyunculuklar çok iyiydi, kesinlikle tavsiye ederim.",
+      "durum": "tamam",
+      "etiket": "olumlu",
+      "guven": 0.9864,
+      "kapsama": 1.0,
+      "dil_uyarisi": null,
+      "alan_uyarisi": false,
+      "destekleyen": [
+        "tavsiye ederim",
+        "ederim",
+        "harikaydı",
+        "iyiydi"
+      ]
+    },
+    {
+      "dil": "tr",
+      "metin": "Berbat bir senaryo, iki saatimi çöpe attım.",
+      "durum": "tamam",
+      "etiket": "olumsuz",
+      "guven": 0.9497,
+      "kapsama": 1.0,
+      "dil_uyarisi": null,
+      "alan_uyarisi": false,
+      "destekleyen": [
+        "berbat",
+        "berbat bir",
+        "çöpe",
+        "saatimi"
+      ]
+    },
+    {
+      "dil": "tr",
+      "metin": "Fena değildi ama beklediğim kadar iyi de değildi.",
+      "durum": "tamam",
+      "etiket": "nötr",
+      "guven": 0.6541,
+      "kapsama": 1.0,
+      "dil_uyarisi": null,
+      "alan_uyarisi": true,
+      "destekleyen": [
+        "değildi",
+        "ama",
+        "de değildi",
+        "kadar iyi"
+      ]
+    },
+    {
+      "dil": "tr",
+      "metin": "Yarın sabah markete gidip ekmek ve süt alacağım.",
+      "durum": "tamam",
+      "etiket": "olumlu",
+      "guven": 0.5733,
+      "kapsama": 0.88,
+      "dil_uyarisi": null,
+      "alan_uyarisi": true,
+      "destekleyen": [
+        "yarın",
+        "ve",
+        "alacağım",
+        "ekmek"
+      ]
+    },
+    {
+      "dil": "tr",
+      "metin": "asdasd qweqwe zxczxc",
+      "durum": "konu_disi",
+      "etiket": null,
+      "guven": null,
+      "kapsama": 0.0,
+      "dil_uyarisi": null,
+      "alan_uyarisi": false,
+      "destekleyen": []
+    },
+    {
+      "dil": "tr",
+      "metin": "çok iyi",
+      "durum": "kisa",
+      "etiket": null,
+      "guven": null,
+      "kapsama": null,
+      "dil_uyarisi": null,
+      "alan_uyarisi": false,
+      "destekleyen": []
+    },
+    {
+      "dil": "tr",
+      "metin": "This movie was absolutely wonderful and moving.",
+      "durum": "tamam",
+      "etiket": "olumlu",
+      "guven": 0.6512,
+      "kapsama": 0.86,
+      "dil_uyarisi": null,
+      "alan_uyarisi": true,
+      "destekleyen": [
+        "and",
+        "wonderful",
+        "moving"
+      ]
+    },
+    {
+      "dil": "en",
+      "metin": "One of the best films I have seen in years, the acting is superb.",
+      "durum": "tamam",
+      "etiket": "olumlu",
+      "guven": 0.9993,
+      "kapsama": 0.79,
+      "dil_uyarisi": null,
+      "alan_uyarisi": false,
+      "destekleyen": [
+        "superb",
+        "the best",
+        "best",
+        "is superb"
+      ]
+    },
+    {
+      "dil": "en",
+      "metin": "Boring, predictable and way too long. I almost walked out.",
+      "durum": "tamam",
+      "etiket": "olumsuz",
+      "guven": 0.9997,
+      "kapsama": 0.9,
+      "dil_uyarisi": null,
+      "alan_uyarisi": false,
+      "destekleyen": [
+        "boring",
+        "predictable",
+        "way too",
+        "walked"
+      ]
+    },
+    {
+      "dil": "en",
+      "metin": "It was okay, some parts were good and some were not.",
+      "durum": "tamam",
+      "etiket": "olumsuz",
+      "guven": 0.8337,
+      "kapsama": 0.91,
+      "dil_uyarisi": null,
+      "alan_uyarisi": false,
+      "destekleyen": [
+        "okay",
+        "were",
+        "were not",
+        "was okay"
+      ]
+    },
+    {
+      "dil": "en",
+      "metin": "The weather is nice today, I will go for a walk.",
+      "durum": "tamam",
+      "etiket": "olumlu",
+      "guven": 0.7735,
+      "kapsama": 0.82,
+      "dil_uyarisi": null,
+      "alan_uyarisi": true,
+      "destekleyen": [
+        "today",
+        "nice",
+        "will",
+        "today i"
+      ]
+    },
+    {
+      "dil": "en",
+      "metin": "Bu film gerçekten çok güzeldi, herkese tavsiye ederim.",
+      "durum": "konu_disi",
+      "etiket": null,
+      "guven": null,
+      "kapsama": 0.25,
+      "dil_uyarisi": "Bu yorum Türkçe görünüyor; dil olarak Türkçe seçmeyi deneyin.",
+      "alan_uyarisi": false,
+      "destekleyen": []
+    },
+    {
+      "dil": "tr",
+      "metin": "Bugün işte çok yoruldum, akşam erken yatacağım.",
+      "durum": "tamam",
+      "etiket": "olumlu",
+      "guven": 0.8129,
+      "kapsama": 0.86,
+      "dil_uyarisi": null,
+      "alan_uyarisi": false,
+      "destekleyen": [
+        "bugün",
+        "çok",
+        "yoruldum",
+        "akşam"
+      ]
+    },
+    {
+      "dil": "tr",
+      "metin": "Harika, bayıldım, herkese tavsiye ederim.",
+      "durum": "tamam",
+      "etiket": "olumlu",
+      "guven": 0.9943,
+      "kapsama": 1.0,
+      "dil_uyarisi": null,
+      "alan_uyarisi": false,
+      "destekleyen": [
+        "harika",
+        "bayıldım",
+        "tavsiye ederim",
+        "ederim"
+      ]
+    },
+    {
+      "dil": "en",
+      "metin": "My phone battery dies too quickly, very disappointing.",
+      "durum": "tamam",
+      "etiket": "olumsuz",
+      "guven": 0.9775,
+      "kapsama": 1.0,
+      "dil_uyarisi": null,
+      "alan_uyarisi": false,
+      "destekleyen": [
+        "disappointing",
+        "very disappointing",
+        "quickly",
+        "battery"
+      ]
+    }
+  ]
+}

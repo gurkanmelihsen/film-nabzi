@@ -1,0 +1,47 @@
+{% extends "temel.html" %}
+{% block baslik %}Katalog{% endblock %}
+{# Geri dönüşte afiş uçuşu için ızgara çizilmeden önce tamamen okunmuş olmalı #}
+{% block bas %}<link rel="expect" href="#izgara-sonu" blocking="render">{% endblock %}
+{% block icerik %}
+<section class="vitrin">
+  <div>
+    <div class="ust-yazi giris-1">IMDb Top 250 filmleri, ardından 9 yerli klasik ve 45 keşif</div>
+    <h1 class="giris-2">Ne izlediniz, nasıldı?</h1>
+    <p class="alt giris-3">Bir film seçip yorumunuzu yazın; model yorumun olumlu, nötr ya da olumsuz olduğunu söylesin.</p>
+  </div>
+  <form class="filtre giris-4" method="get" role="search">
+    <input type="search" name="ara" value="{{ ara }}" placeholder="Film ya da yönetmen ara" aria-label="Ara">
+    <select name="sirala" aria-label="Sıralama" onchange="this.form.submit()">
+      {% for k, (ad, _) in siralama.items() %}<option value="{{ k }}" {% if k == sirala %}selected{% endif %}>{{ ad }}</option>{% endfor %}
+    </select>
+    <select name="tur" aria-label="Tür" onchange="this.form.submit()">
+      <option value="">Tüm türler</option>
+      {% for t in turler %}<option {% if t == tur %}selected{% endif %}>{{ t }}</option>{% endfor %}
+    </select>
+    <button>Ara</button>
+    {% if ara or tur or sirala != 'katalog' %}<a class="dugme ikincil" href="{{ url_for('kullanici.katalog') }}">Temizle</a>{% endif %}
+  </form>
+</section>
+
+{% if filmler %}
+<div class="izgara">
+  {% for f in filmler %}
+  <a class="kart" href="{{ url_for('kullanici.film', film_id=f.id) }}" data-belir>
+    {% include "_afis.html" %}
+    <div class="kart-govde">
+      <div class="ust-yazi">{{ f.yil or '' }}{% if f.turler %} · {{ f.turler }}{% endif %}</div>
+      <h3>{{ f.ad }}</h3>
+      {% if f.orijinal_ad and f.orijinal_ad != f.ad %}<div class="orj">{{ f.orijinal_ad }}</div>{% endif %}
+      <div class="alt-kisim">
+        {% include "_nabiz.html" %}
+        {% if f.imdb_puan %}<div class="imdb-satir"><span class="imdb-rozet">IMDb</span> {{ f.imdb_puan|ondalik }}</div>{% endif %}
+      </div>
+    </div>
+  </a>
+  {% endfor %}
+</div>
+<span id="izgara-sonu" hidden></span>
+{% else %}
+<div class="bildirim">Aramanıza uyan film bulunamadı.</div>
+{% endif %}
+{% endblock %}

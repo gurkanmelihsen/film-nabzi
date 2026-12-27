@@ -1,0 +1,22 @@
+{% extends "temel.html" %}
+{% block baslik %}Yönetici girişi{% endblock %}
+{% block icerik %}
+<div class="giris panel">
+  <h1>Yönetici girişi</h1>
+  {% if kapali %}
+    <div class="bildirim uyari" style="margin-top:14px">
+      Yönetici şifresi ayarlanmadığı için giriş kapalı. Sunucudaki <code>.env</code> dosyasına
+      <code>ADMIN_SIFRE=...</code> satırını ekleyip uygulamayı yeniden başlatın.
+    </div>
+  {% else %}
+  <form method="post">
+    <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+    <label for="kullanici">Kullanıcı adı</label>
+    <input id="kullanici" name="kullanici" autocomplete="username" required autofocus>
+    <label for="sifre">Şifre</label>
+    <input id="sifre" name="sifre" type="password" autocomplete="current-password" required>
+    <div style="margin-top:16px"><button style="width:100%">Giriş yap</button></div>
+  </form>
+  {% endif %}
+</div>
+{% endblock %}

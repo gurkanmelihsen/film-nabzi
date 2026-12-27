@@ -1,0 +1,16 @@
+# Büyük / yeniden üretilebilir dosyalar
+veri/ham/
+veri/islenmis/
+modeller/*.joblib
+__pycache__/
+*.pyc
+.venv/
+.env
+*.db
+afisler/
+node_modules/
+*.zip
+
+# IMDb verisi yeniden yayımlanamaz; imdb_guncelle.py ile indirilir
+app/imdb_puanlari.json
+app/imdb_top250.json

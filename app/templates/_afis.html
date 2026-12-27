@@ -1,0 +1,14 @@
+{# Film afişi: indirilmiş afiş varsa resim, yoksa türe göre renklenen tipografik afiş. Beklenen: f #}
+{% set dosya = afis_var(f) %}
+{% if dosya %}
+  <div class="afis"><img src="{{ url_for('afis.afis', ad=dosya, v=afis_surum(dosya)) }}" alt="{{ f.ad }} afişi" loading="lazy" decoding="async">
+  {% if f.imdb_sira %}<span class="top-sira" title="IMDb Top 250 sırası">IMDb <b>#{{ f.imdb_sira }}</b></span>{% endif %}</div>
+{% else %}
+  {% set a, b = afis_renkleri(f) %}
+  <div class="afis cizili" style="--a: {{ a }}; --b: {{ b }}" role="img" aria-label="{{ f.ad }}">
+    <span class="afis-yil">{{ f.yil or '' }}</span>
+    <span class="afis-ad">{{ f.ad }}</span>
+    {% if f.yonetmen %}<span class="afis-yon">{{ f.yonetmen }}</span>{% endif %}
+    {% if f.imdb_sira %}<span class="top-sira" title="IMDb Top 250 sırası">IMDb <b>#{{ f.imdb_sira }}</b></span>{% endif %}
+  </div>
+{% endif %}

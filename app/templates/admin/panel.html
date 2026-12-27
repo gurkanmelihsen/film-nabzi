@@ -1,0 +1,83 @@
+{% extends "temel.html" %}
+{% block baslik %}Rapor{% endblock %}
+{% block icerik %}
+<h1>Rapor ekranı</h1>
+<p class="alt">Yorumların duygu dağılımı, en sık kelimeler ve kelime bulutları.</p>
+
+<nav class="sekmeler" aria-label="Veri kaynağı">
+  {% for k, ad in KAYNAKLAR.items() %}
+    <a href="{{ url_for('admin.panel', kaynak=k) }}" {% if k == kaynak %}class="aktif"{% endif %}>{{ ad }}</a>
+  {% endfor %}
+</nav>
+
+<div class="sayilar">
+  <div class="sayi"><b>{{ o.toplam }}</b><span>{{ 'Değerlendirilen yorum' if kaynak == 'kullanici' else 'Örneklenen yorum' }}</span></div>
+  {% for s in ['olumlu', 'nötr', 'olumsuz'] %}
+    <div class="sayi"><b style="color: var(--{{ 'notr' if s == 'nötr' else s }})">{{ o.dagilim[s] }}</b>
+      <span>{{ ETIKET_ADI[s] }} · {{ o.oranlar[s]|yuzde(1) }}</span></div>
+  {% endfor %}
+</div>
+
+{% if kaynak == 'kullanici' %}
+  <p class="kucuk">
+    Gönderilen kullanıcı yorumu: {{ o.toplam_gonderilen }}
+    {% for d, n in o.durumlar.items() %} · {{ DURUM_ADI[d] }}: {{ n }}{% endfor %}
+    {% for d, n in o.diller.items() %} · {{ DIL_ADI[d] }}: {{ n }}{% endfor %}
+    · Katalogdaki film: {{ genel.film }} · Admin etiketi: {{ genel.duzeltme }}
+  </p>
+  {% if ornek_basari.n %}
+  <p class="kucuk">Katalogdaki veri seti örnek yorumlarında (eğitimde görülmemiş {{ ornek_basari.n }} yorum)
+    model {{ ornek_basari.dogru or 0 }} tanesini doğru sınıflandırdı
+    (%{{ ((ornek_basari.dogru or 0) / ornek_basari.n * 100)|round(1) }}).</p>
+  {% endif %}
+  {% if o.toplam == 0 %}
+    <div class="bildirim">Henüz değerlendirilmiş kullanıcı yorumu yok. Kataloğa yorum yazıldıkça bu ekran dolar;
+      eğitim verisinin raporu için üstteki sekmelere bakabilirsiniz.</div>
+  {% endif %}
+{% else %}
+  <p class="kucuk">Eğitim bölümünden rastgele {{ o.ornekleme }} yorum üzerinden hesaplanır.
+    {% if kaynak == 'veri_en' %}IMDb veri seti iki sınıflıdır; nötr sınıf yoktur.{% endif %}</p>
+{% endif %}
+
+<div class="iki-sutun" style="margin-top:18px">
+  <div class="panel"><img class="grafik" alt="Sınıf dağılımı grafiği"
+       src="{{ url_for('admin.grafik_dagilim', kaynak=kaynak, v=surum) }}"></div>
+  <div class="panel">
+    <h3>En çok yorum alan yapımlar</h3>
+    {% if kaynak == 'veri_tr' %}<p class="kucuk">Katalogdaki filmlerin veri setinden gelen yorumları; olumlu oranı modelin tahminidir.</p>{% endif %}
+    {% if en_cok %}
+      <table>
+        <tr><th>Yapım</th><th class="sayi-h">Yorum</th><th class="sayi-h">Olumlu</th></tr>
+        {% for r in en_cok %}
+          <tr><td><a href="{{ url_for('kullanici.film', film_id=r.id) }}">{{ r.ad }}</a></td>
+              <td class="sayi-h">{{ r.n }}</td><td class="sayi-h">%{{ ((r.olumlu or 0) / r.n * 100)|round|int }}</td></tr>
+        {% endfor %}
+      </table>
+    {% elif kaynak == 'veri_en' %}<p class="kucuk">IMDb veri setinde yorumların hangi filme ait olduğu bilgisi yok.</p>
+    {% else %}<p class="kucuk">Henüz kullanıcı yorumu yok.</p>{% endif %}
+  </div>
+</div>
+
+<h2>Kelime bulutları</h2>
+<div class="uc-sutun">
+  {% for s in ['olumlu', 'nötr', 'olumsuz'] %}
+    <div class="panel"><img class="grafik" loading="lazy" alt="{{ ETIKET_ADI[s] }} yorumların kelime bulutu"
+         src="{{ url_for('admin.grafik_bulut', kaynak=kaynak, sinif=s, v=surum) }}"></div>
+  {% endfor %}
+</div>
+
+<h2>En sık kelimeler</h2>
+<p class="kucuk">Duygu taşımayan bağlaçlar ve "film" gibi her yorumda geçen kelimeler çıkarıldı;
+  "değil", "not" gibi olumsuzluk kelimeleri bilerek bırakıldı.</p>
+<div class="uc-sutun">
+  {% for s in ['olumlu', 'nötr', 'olumsuz'] %}
+  <div class="tablo-kap">
+    <table>
+      <tr><th>{{ ETIKET_ADI[s] }}</th><th class="sayi-h">Adet</th></tr>
+      {% for k, n in o.en_sik[s] %}<tr><td>{{ k }}</td><td class="sayi-h">{{ n }}</td></tr>
+      {% else %}<tr><td colspan="2" class="kucuk">Veri yok</td></tr>{% endfor %}
+    </table>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,86 @@
+{% extends "temel.html" %}
+{% block baslik %}Model{% endblock %}
+{% block icerik %}
+{% if calisiyor %}<meta http-equiv="refresh" content="5">{% endif %}
+<h1>Model</h1>
+<p class="alt">Test seti sonuçları, karışıklık matrisleri ve yeniden eğitim.</p>
+
+{% for dil, ad in [('tr', 'Türkçe model'), ('en', 'İngilizce model (IMDb)')] %}
+  {% set m = metrikler[dil] %}
+  <h2>{{ ad }}</h2>
+  {% if m %}
+  <div class="iki-sutun">
+    <div>
+      <div class="sayilar">
+        <div class="sayi"><b>{{ m.test.dogruluk|yuzde(1) }}</b><span>Doğruluk</span></div>
+        <div class="sayi"><b>{{ m.test.makro_f1|yuzde(1) }}</b><span>Makro-F1</span></div>
+        <div class="sayi"><b>{{ m.taban_cizgisi_cogunluk_sinifi.dogruluk|yuzde(1) }}</b><span>Taban çizgisi (hep çoğunluk sınıfı)</span></div>
+      </div>
+      <div class="tablo-kap">
+        <table>
+          <tr><th>Sınıf</th><th class="sayi-h">Kesinlik</th><th class="sayi-h">Duyarlılık</th><th class="sayi-h">F1</th><th class="sayi-h">Örnek</th></tr>
+          {% for s, v in m.test.sinif_bazinda.items() %}
+            <tr><td><span class="etiket {{ s }}">{{ ETIKET_ADI[s] }}</span></td>
+                <td class="sayi-h">{{ '%.3f'|format(v.precision) }}</td><td class="sayi-h">{{ '%.3f'|format(v.recall) }}</td>
+                <td class="sayi-h">{{ '%.3f'|format(v['f1-score']) }}</td><td class="sayi-h">{{ v.destek }}</td></tr>
+          {% endfor %}
+        </table>
+      </div>
+      <p class="kucuk">Seçilen yapılandırma (doğrulama setinde makro-F1'e göre): {{ m.secilen.model }},
+        {{ m.secilen.ozellik }} özellikleri, C={{ m.secilen.C }} · {{ m.denemeler|length }} deneme karşılaştırıldı.</p>
+
+      <form method="post" action="{{ url_for('admin.yeniden_egit') }}" class="panel" style="margin-top:12px">
+        <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+        <input type="hidden" name="dil" value="{{ dil }}">
+        <h3>Yeniden eğit</h3>
+        <p class="kucuk" style="margin-top:0">Orijinal eğitim verisi + düzelttiğiniz {{ duzeltme.get(dil, 0) }} kullanıcı yorumu.
+          Yeni model, mevcut modelle aynı test setinde karşılaştırılır; makro-F1 0.01'den fazla düşerse uygulanmaz.
+          VM'in hızına göre birkaç dakika sürebilir.</p>
+        {% set d = egitim_durum.get(dil) %}
+        {% if d %}
+          <div class="bildirim {{ 'uyari' if d.durum == 'calisiyor' else ('tamam' if d.get('uygulandi') else ('hata' if d.durum == 'hata' else '')) }}">
+            {% if d.durum == 'calisiyor' %}Çalışıyor ({{ d.baslangic }} başladı) — {{ d.adim }}…{% else %}{{ d.mesaj }}{% endif %}
+          </div>
+        {% endif %}
+        <button {% if calisiyor %}disabled{% endif %}>Yeniden eğit</button>
+      </form>
+    </div>
+    <div class="panel">
+      <img class="grafik" alt="{{ ad }} karışıklık matrisi"
+           src="{{ url_for('admin.model_grafik', ad=('tr' if dil == 'tr' else 'imdb') ~ '_karisiklik_matrisi') }}">
+    </div>
+  </div>
+  {% else %}
+    <div class="bildirim hata">Metrik dosyası bulunamadı.</div>
+  {% endif %}
+{% endfor %}
+
+{% if capraz %}
+<h2>İngilizce veri seti seçimi: SST-5 ve IMDb karşılaştırması</h2>
+<p class="kucuk">Adil karşılaştırma için yalnızca olumlu/olumsuz örnekler kullanıldı.</p>
+<div class="tablo-kap">
+  <table>
+    <tr><th>Model</th><th>Test</th><th class="sayi-h">Örnek</th><th class="sayi-h">Doğruluk</th><th class="sayi-h">Makro-F1</th></tr>
+    {% for r in capraz %}
+      <tr><td>{{ r.model }}</td><td>{{ r.test }}</td><td class="sayi-h">{{ r.adet }}</td>
+          <td class="sayi-h">{{ '%.3f'|format(r.dogruluk) }}</td><td class="sayi-h">{{ '%.3f'|format(r.makro_f1) }}</td></tr>
+    {% endfor %}
+  </table>
+</div>
+{% endif %}
+
+<h2>Yeniden eğitim geçmişi</h2>
+<div class="tablo-kap">
+  <table>
+    <tr><th>Tarih</th><th>Dil</th><th>Sonuç</th><th class="sayi-h">Eğitim</th><th class="sayi-h">Admin etiketi</th><th>Makro-F1 (eski → yeni)</th></tr>
+    {% for s in surumler %}
+      {% set mt = s.metrikler|json_yukle %}
+      <tr><td>{{ s.tarih }}</td><td>{{ DIL_ADI[s.dil] }}</td><td>{{ s.aciklama }}</td>
+          <td class="sayi-h">{{ s.egitim_adedi }}</td><td class="sayi-h">{{ s.duzeltme_adedi }}</td>
+          <td>{{ mt.eski.makro_f1 }} → {{ mt.yeni.makro_f1 }}</td></tr>
+    {% else %}
+      <tr><td colspan="6" class="kucuk">Henüz yeniden eğitim yapılmadı.</td></tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

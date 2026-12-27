@@ -1,0 +1,87 @@
+{% extends "temel.html" %}
+{% block baslik %}Yorumlar{% endblock %}
+{% block icerik %}
+<h1>Yorumlar</h1>
+<p class="alt">Modelin kararlarını inceleyin; yanlış olanları düzelttiğiniz etiketler yeniden eğitimde kullanılır.</p>
+
+<form class="filtre" method="get">
+  <input type="search" name="ara" value="{{ f.ara }}" placeholder="Metinde ara" aria-label="Metinde ara">
+  <select name="kaynak" aria-label="Kaynak">
+    <option value="">Tüm kaynaklar</option>
+    <option value="kullanici" {% if f.kaynak == 'kullanici' %}selected{% endif %}>Kullanıcı</option>
+    <option value="veri_seti" {% if f.kaynak == 'veri_seti' %}selected{% endif %}>Veri seti örneği</option>
+    <option value="ornek" {% if f.kaynak == 'ornek' %}selected{% endif %}>Demo</option>
+  </select>
+  <select name="durum" aria-label="Durum">
+    <option value="">Tüm durumlar</option>
+    {% for k, ad in DURUM_ADI.items() %}<option value="{{ k }}" {% if f.durum == k %}selected{% endif %}>{{ ad }}</option>{% endfor %}
+  </select>
+  <select name="etiket" aria-label="Tahmin">
+    <option value="">Tüm tahminler</option>
+    {% for k, ad in ETIKET_ADI.items() %}<option value="{{ k }}" {% if f.etiket == k %}selected{% endif %}>{{ ad }}</option>{% endfor %}
+  </select>
+  <select name="dil" aria-label="Dil">
+    <option value="">Tüm diller</option>
+    {% for k, ad in DIL_ADI.items() %}<option value="{{ k }}" {% if f.dil == k %}selected{% endif %}>{{ ad }}</option>{% endfor %}
+  </select>
+  <button>Filtrele</button>
+</form>
+
+<p class="kucuk">{{ toplam }} yorum</p>
+<div class="tablo-kap">
+<table>
+  <tr><th>Yorum</th><th>Yapım</th><th>Model</th><th class="sayi-h">Güven</th><th>Doğru etiket</th><th></th></tr>
+  {% for y in yorumlar %}
+  <tr>
+    <td style="max-width:420px">
+      <div style="overflow-wrap:anywhere">{{ y.metin[:300] }}{% if y.metin|length > 300 %}…{% endif %}</div>
+      <div class="kucuk">{{ DIL_ADI[y.dil] }} · {{ y.tarih[:16] }}
+        {% if y.kaynak == 'veri_seti' %} · <span class="kaynak">veri seti{% if y.egitimde %} (eğitimde görüldü){% endif %} · gerçek: {{ ETIKET_ADI[y.gercek_etiket] }}</span>{% endif %}
+        {% if y.kaynak == 'ornek' %} · <span class="kaynak">demo yorum · kastedilen: {{ ETIKET_ADI[y.gercek_etiket] }}</span>{% endif %}
+        {% if y.alan_uyarisi %} · <span style="color:var(--uyari)">film dışı olabilir</span>{% endif %}</div>
+    </td>
+    <td><a href="{{ url_for('kullanici.film', film_id=y.film_id) }}">{{ y.film_ad }}</a></td>
+    <td>
+      {% if y.durum == 'tamam' %}<span class="etiket {{ y.etiket }}">{{ ETIKET_ADI[y.etiket] }}</span>
+      {% elif y.durum == 'belirsiz' %}<span class="etiket belirsiz">Belirsiz</span>
+        <div class="kucuk">en olası: {{ ETIKET_ADI[y.etiket] }}</div>
+      {% else %}<span class="etiket {{ y.durum }}">{{ DURUM_ADI[y.durum] }}</span>{% endif %}
+    </td>
+    <td class="sayi-h">{{ y.guven|yuzde if y.guven else '–' }}</td>
+    <td>
+      {% if y.kaynak == 'kullanici' %}
+      <form class="satir-form" method="post" action="{{ url_for('admin.yorum_etiketle', yorum_id=y.id) }}">
+        <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+        <select name="etiket" aria-label="Doğru etiket">
+          <option value="">—</option>
+          {% for k in (['olumlu', 'nötr', 'olumsuz'] if y.dil == 'tr' else ['olumlu', 'olumsuz']) %}
+            <option value="{{ k }}" {% if y.admin_etiketi == k %}selected{% endif %}>{{ ETIKET_ADI[k] }}</option>
+          {% endfor %}
+        </select>
+        <button class="ikincil">Kaydet</button>
+      </form>
+      {% else %}<span class="kucuk">—</span>{% endif %}
+    </td>
+    <td>
+      <form method="post" action="{{ url_for('admin.yorum_sil', yorum_id=y.id) }}"
+            onsubmit="return confirm('Bu yorum kalıcı olarak silinsin mi?')">
+        <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+        <button class="tehlike" style="padding:5px 9px;font-size:13px">Sil</button>
+      </form>
+    </td>
+  </tr>
+  {% else %}
+  <tr><td colspan="6" class="kucuk">Filtreye uyan yorum yok.</td></tr>
+  {% endfor %}
+</table>
+</div>
+
+{% if son_sayfa > 1 %}
+<div class="sayfalama">
+  {% set q = dict(f) %}
+  {% if sayfa > 1 %}<a class="dugme ikincil" href="{{ url_for('admin.yorumlar', sayfa=sayfa-1, **q) }}">← Önceki</a>{% endif %}
+  <span class="kucuk">Sayfa {{ sayfa }} / {{ son_sayfa }}</span>
+  {% if sayfa < son_sayfa %}<a class="dugme ikincil" href="{{ url_for('admin.yorumlar', sayfa=sayfa+1, **q) }}">Sonraki →</a>{% endif %}
+</div>
+{% endif %}
+{% endblock %}

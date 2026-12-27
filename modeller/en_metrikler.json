@@ -1,0 +1,181 @@
+{
+  "dil": "en",
+  "denemeler": [
+    {
+      "model": "LogisticRegression",
+      "ozellik": "kelime",
+      "C": 0.3,
+      "sure_sn": 0.4,
+      "dogrulama_makro_f1": 0.5044,
+      "dogrulama_dogruluk": 0.6185
+    },
+    {
+      "model": "LogisticRegression",
+      "ozellik": "kelime",
+      "C": 1.0,
+      "sure_sn": 0.3,
+      "dogrulama_makro_f1": 0.5417,
+      "dogrulama_dogruluk": 0.6267
+    },
+    {
+      "model": "LogisticRegression",
+      "ozellik": "kelime",
+      "C": 3.0,
+      "sure_sn": 0.3,
+      "dogrulama_makro_f1": 0.5397,
+      "dogrulama_dogruluk": 0.6158
+    },
+    {
+      "model": "LogisticRegression",
+      "ozellik": "kelime+harf",
+      "C": 0.3,
+      "sure_sn": 2.0,
+      "dogrulama_makro_f1": 0.5507,
+      "dogrulama_dogruluk": 0.6412
+    },
+    {
+      "model": "LogisticRegression",
+      "ozellik": "kelime+harf",
+      "C": 1.0,
+      "sure_sn": 2.2,
+      "dogrulama_makro_f1": 0.547,
+      "dogrulama_dogruluk": 0.6294
+    },
+    {
+      "model": "LogisticRegression",
+      "ozellik": "kelime+harf",
+      "C": 3.0,
+      "sure_sn": 2.6,
+      "dogrulama_makro_f1": 0.5416,
+      "dogrulama_dogruluk": 0.6176
+    },
+    {
+      "model": "LinearSVC",
+      "ozellik": "kelime",
+      "C": 0.3,
+      "sure_sn": 0.3,
+      "dogrulama_makro_f1": 0.5463,
+      "dogrulama_dogruluk": 0.6213
+    },
+    {
+      "model": "LinearSVC",
+      "ozellik": "kelime",
+      "C": 1.0,
+      "sure_sn": 0.4,
+      "dogrulama_makro_f1": 0.5373,
+      "dogrulama_dogruluk": 0.604
+    },
+    {
+      "model": "LinearSVC",
+      "ozellik": "kelime",
+      "C": 3.0,
+      "sure_sn": 0.4,
+      "dogrulama_makro_f1": 0.5231,
+      "dogrulama_dogruluk": 0.5876
+    },
+    {
+      "model": "LinearSVC",
+      "ozellik": "kelime+harf",
+      "C": 0.3,
+      "sure_sn": 1.9,
+      "dogrulama_makro_f1": 0.5498,
+      "dogrulama_dogruluk": 0.6222
+    },
+    {
+      "model": "LinearSVC",
+      "ozellik": "kelime+harf",
+      "C": 1.0,
+      "sure_sn": 2.3,
+      "dogrulama_makro_f1": 0.5396,
+      "dogrulama_dogruluk": 0.6076
+    },
+    {
+      "model": "LinearSVC",
+      "ozellik": "kelime+harf",
+      "C": 3.0,
+      "sure_sn": 3.4,
+      "dogrulama_makro_f1": 0.5345,
+      "dogrulama_dogruluk": 0.5985
+    }
+  ],
+  "secilen": {
+    "model": "LogisticRegression",
+    "ozellik": "kelime+harf",
+    "C": 0.3,
+    "sure_sn": 2.0,
+    "dogrulama_makro_f1": 0.5507,
+    "dogrulama_dogruluk": 0.6412
+  },
+  "test": {
+    "dogruluk": 0.6561,
+    "makro_f1": 0.5532,
+    "sinif_bazinda": {
+      "olumsuz": {
+        "precision": 0.6776,
+        "recall": 0.7281,
+        "f1-score": 0.7019,
+        "destek": 912
+      },
+      "nötr": {
+        "precision": 0.2938,
+        "recall": 0.1594,
+        "f1-score": 0.2067,
+        "destek": 389
+      },
+      "olumlu": {
+        "precision": 0.7105,
+        "recall": 0.7965,
+        "f1-score": 0.751,
+        "destek": 909
+      }
+    }
+  },
+  "taban_cizgisi_cogunluk_sinifi": {
+    "dogruluk": 0.4113,
+    "makro_f1": 0.1943,
+    "sinif_bazinda": {
+      "olumsuz": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "destek": 912
+      },
+      "nötr": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "destek": 389
+      },
+      "olumlu": {
+        "precision": 0.4113,
+        "recall": 1.0,
+        "f1-score": 0.5829,
+        "destek": 909
+      }
+    }
+  },
+  "karisiklik_matrisi": {
+    "siniflar": [
+      "olumsuz",
+      "nötr",
+      "olumlu"
+    ],
+    "matris": [
+      [
+        664,
+        97,
+        151
+      ],
+      [
+        183,
+        62,
+        144
+      ],
+      [
+        133,
+        52,
+        724
+      ]
+    ]
+  }
+}

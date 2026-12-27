@@ -1,0 +1,58 @@
+{
+  "tr": {
+    "temizlik_adimlari": {
+      "ham": 83227,
+      "buçuk dışı puanlar çıkarıldı": 82275,
+      "3 kelimeden kısa/boş çıkarıldı": 81239,
+      "tekrarlar çıkarıldı": 81067,
+      "2.5 puan çıkarıldı": 69797
+    },
+    "bolumler": {
+      "egitim": {
+        "adet": 48857,
+        "olumlu": 35445,
+        "olumsuz": 9602,
+        "nötr": 3810
+      },
+      "dogrulama": {
+        "adet": 6980,
+        "olumlu": 5064,
+        "olumsuz": 1372,
+        "nötr": 544
+      },
+      "test": {
+        "adet": 13960,
+        "olumlu": 10128,
+        "olumsuz": 2743,
+        "nötr": 1089
+      }
+    }
+  },
+  "en": {
+    "temizlik_adimlari": {
+      "egitim": 8544,
+      "dogrulama": 1101,
+      "test": 2210
+    },
+    "bolumler": {
+      "egitim": {
+        "adet": 8544,
+        "olumlu": 3610,
+        "olumsuz": 3310,
+        "nötr": 1624
+      },
+      "dogrulama": {
+        "adet": 1101,
+        "olumlu": 444,
+        "olumsuz": 428,
+        "nötr": 229
+      },
+      "test": {
+        "adet": 2210,
+        "olumsuz": 912,
+        "olumlu": 909,
+        "nötr": 389
+      }
+    }
+  }
+}

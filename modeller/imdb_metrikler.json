@@ -1,0 +1,135 @@
+{
+  "dil": "imdb",
+  "denemeler": [
+    {
+      "model": "LogisticRegression",
+      "ozellik": "kelime",
+      "C": 0.3,
+      "sure_sn": 11.0,
+      "dogrulama_makro_f1": 0.8824,
+      "dogrulama_dogruluk": 0.8824
+    },
+    {
+      "model": "LogisticRegression",
+      "ozellik": "kelime",
+      "C": 1.0,
+      "sure_sn": 13.3,
+      "dogrulama_makro_f1": 0.9008,
+      "dogrulama_dogruluk": 0.9008
+    },
+    {
+      "model": "LogisticRegression",
+      "ozellik": "kelime",
+      "C": 3.0,
+      "sure_sn": 13.8,
+      "dogrulama_makro_f1": 0.9073,
+      "dogrulama_dogruluk": 0.9073
+    },
+    {
+      "model": "LinearSVC",
+      "ozellik": "kelime",
+      "C": 0.3,
+      "sure_sn": 9.1,
+      "dogrulama_makro_f1": 0.9093,
+      "dogrulama_dogruluk": 0.9093
+    },
+    {
+      "model": "LinearSVC",
+      "ozellik": "kelime",
+      "C": 1.0,
+      "sure_sn": 10.6,
+      "dogrulama_makro_f1": 0.9137,
+      "dogrulama_dogruluk": 0.9137
+    },
+    {
+      "model": "LinearSVC",
+      "ozellik": "kelime",
+      "C": 3.0,
+      "sure_sn": 10.4,
+      "dogrulama_makro_f1": 0.9097,
+      "dogrulama_dogruluk": 0.9097
+    }
+  ],
+  "secilen": {
+    "model": "LinearSVC",
+    "ozellik": "kelime",
+    "C": 1.0,
+    "sure_sn": 10.6,
+    "dogrulama_makro_f1": 0.9137,
+    "dogrulama_dogruluk": 0.9137
+  },
+  "test": {
+    "dogruluk": 0.9125,
+    "makro_f1": 0.9125,
+    "sinif_bazinda": {
+      "olumsuz": {
+        "precision": 0.9084,
+        "recall": 0.9168,
+        "f1-score": 0.9126,
+        "destek": 12360
+      },
+      "olumlu": {
+        "precision": 0.9166,
+        "recall": 0.9082,
+        "f1-score": 0.9124,
+        "destek": 12439
+      }
+    }
+  },
+  "taban_cizgisi_cogunluk_sinifi": {
+    "dogruluk": 0.5016,
+    "makro_f1": 0.334,
+    "sinif_bazinda": {
+      "olumsuz": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "destek": 12360
+      },
+      "olumlu": {
+        "precision": 0.5016,
+        "recall": 1.0,
+        "f1-score": 0.6681,
+        "destek": 12439
+      }
+    }
+  },
+  "karisiklik_matrisi": {
+    "siniflar": [
+      "olumsuz",
+      "olumlu"
+    ],
+    "matris": [
+      [
+        11287,
+        1073
+      ],
+      [
+        1170,
+        11269
+      ]
+    ]
+  },
+  "olumsuzluk_isaretleme": {
+    "aciklama": "not/never/n't sonrası 3 kelime neg_ önekiyle işaretlendi (egitim/olumsuzluk_deney.py)",
+    "onceki_test": {
+      "dogruluk": 0.9096,
+      "makro_f1": 0.9096
+    },
+    "dogrulama": {
+      "isaretsiz": {
+        "dogruluk": 0.9137,
+        "makro_f1": 0.9137
+      },
+      "isaretli": {
+        "dogruluk": 0.9169,
+        "makro_f1": 0.9169
+      }
+    },
+    "deneme_cumleleri": {
+      "eski": 7,
+      "yeni": 8,
+      "toplam": 10
+    }
+  }
+}

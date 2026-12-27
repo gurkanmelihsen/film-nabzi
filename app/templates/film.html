@@ -1,0 +1,182 @@
+{% extends "temel.html" %}
+{% block baslik %}{{ film.ad }}{% endblock %}
+{% block icerik %}
+<a class="geri" href="{{ url_for('kullanici.katalog') }}">← Tüm filmler</a>
+{% set renk = afis_rengi(film) %}
+<header class="film-ust{% if renk %} renkli{% endif %}"{% if renk %} style="--film-renk: {{ renk }}"{% endif %}>
+  <div class="film-afis giris-1">{% with f = film %}{% include "_afis.html" %}{% endwith %}</div>
+  <div>
+    <div class="ust-yazi giris-2">{{ film.yil or '' }}{% if film.turler %} · {{ film.turler }}{% endif %}</div>
+    <h1 class="giris-2">{{ film.ad }}</h1>
+    {% if film.orijinal_ad and film.orijinal_ad != film.ad %}<div class="orj giris-3">{{ film.orijinal_ad }}</div>{% endif %}
+    {% if film.yonetmen %}<div class="yon giris-3">Yönetmen: {{ film.yonetmen }}</div>{% endif %}
+    {% if film.imdb_puan %}
+      <a class="imdb-baglanti giris-4" href="https://www.imdb.com/title/{{ film.imdb_id }}/" rel="noopener" target="_blank">
+        <span class="imdb-rozet">IMDb</span> <b>{{ film.imdb_puan|ondalik }}</b><span class="kucuk">/10 · {{ film.imdb_oy|oy }} oy{% if film.imdb_sira %} · Top 250'de <b>#{{ film.imdb_sira }}</b>{% endif %}</span>
+      </a>
+    {% endif %}
+  </div>
+</header>
+
+<div class="film-bas">
+  <div>
+    <h2>Yorumunuz</h2>
+    <form class="panel" method="post" action="{{ url_for('kullanici.yorum_gonder', film_id=film.id) }}">
+      <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+      <label for="metin" class="kucuk">Bu filmi nasıl buldunuz? Türkçe ya da İngilizce yazabilirsiniz.</label>
+      <textarea id="metin" name="metin" maxlength="3000" required
+                placeholder="Örn: Oyunculuklar harikaydı ama sonu biraz aceleye gelmiş."></textarea>
+      <div class="form-satir">
+        <label for="dil" class="kucuk">Dil</label>
+        <select id="dil" name="dil">
+          <option value="oto" {% if son_dil not in ('tr', 'en') %}selected{% endif %}>Otomatik</option>
+          <option value="tr" {% if son_dil == 'tr' %}selected{% endif %}>Türkçe</option>
+          <option value="en" {% if son_dil == 'en' %}selected{% endif %}>English</option>
+        </select>
+        <button style="margin-left:auto">Gönder</button>
+      </div>
+      <div class="canli" id="canli" data-adres="{{ url_for('kullanici.canli_analiz') }}" hidden>
+        <div class="canli-ust">
+          <span class="ust-yazi">Canlı tahmin</span>
+          <span class="kucuk" data-canli="dil"></span>
+        </div>
+        <div class="canli-govde">
+          <svg class="ekg" data-oran="" viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true"><path/></svg>
+          <div class="canli-karar" data-canli="karar" aria-live="polite">Yazmaya devam edin…</div>
+        </div>
+        <div class="nabiz canli-bar" aria-hidden="true"><span class="o"></span><span class="n"></span><span class="s"></span></div>
+        <div class="rontgen" data-canli="rontgen" hidden>
+          <div class="rontgen-ust kucuk"><span>Röntgen: modelin gözünden yorumunuz</span>
+            <span class="rontgen-lejant"><i class="a"></i>olumluya çekti <i class="e"></i>olumsuza çekti</span></div>
+          <p data-canli="rontgen-metin"></p>
+        </div>
+        <div class="canli-alt kucuk" data-canli="kelimeler"></div>
+        <p class="canli-not kucuk">Canlı tahmin hiçbir şeyi kaydetmez; yorumunuz yalnızca Gönder'e basınca eklenir.</p>
+      </div>
+    </form>
+
+    {% if sonuc %}
+      {% set ek = session.get('son_sonuc') if session.get('son_sonuc') and session.get('son_sonuc').id == sonuc.id else {} %}
+      {% set degerlendi = sonuc.durum in ('tamam', 'belirsiz') %}
+      {% set sinif = (sonuc.etiket if sonuc.durum == 'tamam' else 'belirsiz') if degerlendi else sonuc.durum %}
+      <section id="sonuc" class="panel sonuc {{ sinif }}" aria-live="polite">
+        <div class="ust-yazi">Modelin kararı</div>
+        <div class="sonuc-bas">
+          <div class="karar {{ sinif }}">
+            {% if sonuc.durum == 'tamam' %}{{ ETIKET_ADI[sonuc.etiket] }}
+            {% elif sonuc.durum == 'belirsiz' %}Kararsız
+            {% else %}{{ DURUM_ADI[sonuc.durum] }}{% endif %}
+          </div>
+        </div>
+        <p class="cumle kucuk">
+          {% if sonuc.durum == 'tamam' %}
+            Yorumunuz %{{ (sonuc.guven * 100)|round|int }} olasılıkla {{ ETIKET_ADI[sonuc.etiket]|lower }} bulundu.
+          {% elif sonuc.durum == 'belirsiz' %}
+            Model emin olamadı; en yakın tahmin {{ ETIKET_ADI[sonuc.etiket]|lower }} (%{{ (sonuc.guven * 100)|round|int }}).
+          {% elif sonuc.durum == 'kisa' %}
+            Değerlendirmek için en az üç kelimelik bir yorum yazın.
+          {% else %}
+            Yorumdaki kelimelerin çoğunu model tanımıyor; bu yüzden sonuç gösterilmiyor.
+          {% endif %}
+          {% if ek.get('otomatik') %} Dil otomatik algılandı: {{ DIL_ADI[sonuc.dil] }}.{% endif %}
+        </p>
+        {% if ek.get('dil_uyarisi') %}<div class="bildirim uyari">{{ ek.dil_uyarisi }}</div>{% endif %}
+
+        {% if degerlendi %}
+          <blockquote class="alinti">{{ vurgulu }}</blockquote>
+          {% if '<mark>' in vurgulu %}<p class="kucuk" style="margin:0">İşaretli kelimeler kararı en çok etkileyenler.</p>{% endif %}
+          {% set olas = sonuc.olasiliklar|json_yukle %}
+          <div class="olas">
+            <div class="nabiz" role="img" aria-label="Olasılıklar">
+              {% for s, c in [('olumlu', 'o'), ('nötr', 'n'), ('olumsuz', 's')] if s in olas and olas[s] > 0.005 %}
+                <span class="{{ c }}" style="width: {{ olas[s] * 100 }}%" data-ipucu="%{{ (olas[s] * 100)|round|int }} {{ s }}"></span>
+              {% endfor %}
+            </div>
+            <div class="lejant">
+              {% for s in ['olumlu', 'nötr', 'olumsuz'] if s in olas %}
+                <span><i style="background: var(--{{ 'notr' if s == 'nötr' else s }})"></i>{{ ETIKET_ADI[s] }} {{ olas[s]|yuzde }}</span>
+              {% endfor %}
+            </div>
+          </div>
+        {% endif %}
+      </section>
+    {% endif %}
+
+    <h2>Yorumlar <span class="kucuk">{{ yorumlar|length }}</span></h2>
+    {% if yorumlar %}
+    <div class="yorumlar">
+      {% for y in yorumlar %}
+      {% if loop.index == ilk_gosterilen + 1 %}
+      </div>
+      <details class="tum-yorumlar">
+        <summary>Tüm yorumları göster <span class="kucuk">({{ yorumlar|length - ilk_gosterilen }} yorum daha)</span></summary>
+        <div class="yorumlar">
+      {% endif %}
+      <article class="yorum" data-belir>
+        <div class="yorum-ust">
+          {% if y.durum == 'tamam' %}<span class="etiket {{ y.etiket }}">{{ ETIKET_ADI[y.etiket] }}</span>
+          {% elif y.durum == 'belirsiz' %}<span class="etiket belirsiz">Kararsız</span>
+          {% else %}<span class="etiket {{ y.durum }}">{{ DURUM_ADI[y.durum] }}</span>{% endif %}
+          {% if y.kaynak == 'veri_seti' %}
+            {% if admin_mi %}
+              <span class="kaynak" title="{{ 'Model bu yorumu eğitimde gördü' if y.egitimde else 'Test bölümünden; model bu yorumu eğitimde görmedi' }}">
+                Veri seti{% if y.egitimde %} (eğitimde){% endif %} · gerçek: {{ ETIKET_ADI[y.gercek_etiket] }}
+                {% if y.durum == 'tamam' %}{{ '✓' if y.gercek_etiket == y.etiket else '✗' }}{% endif %}
+              </span>
+            {% endif %}
+          {% elif y.kaynak == 'ornek' %}
+            {% if admin_mi %}<span class="kaynak" title="Gerçek seyirci yorumu değil; veri setinde bu film için yorum yoktu">Demo yorum</span>{% endif %}
+          {% else %}<span>{{ y.tarih[:10] }}</span>{% endif %}
+        </div>
+        <p>{{ y.metin }}</p>
+      </article>
+      {% endfor %}
+    </div>
+    {% if yorumlar|length > ilk_gosterilen %}</details>{% endif %}
+    {% else %}
+      <p class="kucuk">Henüz yorum yok. İlk yorumu siz yazın.</p>
+    {% endif %}
+  </div>
+
+  <aside class="yan">
+    {% set t = film.yorum or 0 %}
+    {% set oran = (film.olumlu or 0) / t if t else none %}
+    <div class="monitor" data-belir>
+      <div class="monitor-ust"><span>Seyirci nabzı</span><span class="monitor-isik" aria-hidden="true"></span></div>
+      <svg class="ekg" data-oran="{{ oran if oran is not none else '' }}" data-tohum="{{ film.id }}"
+           viewBox="0 0 300 60" preserveAspectRatio="none" role="img"
+           aria-label="{% if t %}Yorumların yüzde {{ (oran * 100)|round|int }}'i olumlu{% else %}Henüz yorum yok{% endif %}"><path/></svg>
+      {% if t %}
+        {% set baskin = [((film.olumlu or 0), 'olumlu'), ((film.olumsuz or 0), 'olumsuz'), ((film.notr or 0), 'nötr')]|sort(attribute='0', reverse=true)|first %}
+        <div class="monitor-sayi {{ baskin[1] }}">%{{ (baskin[0] / t * 100)|round|int }}<small>{{ baskin[1] }}</small></div>
+        <div class="monitor-dagilim">
+          <span><i class="o"></i>{{ film.olumlu or 0 }} olumlu</span>
+          <span><i class="n"></i>{{ film.notr or 0 }} nötr</span>
+          <span><i class="s"></i>{{ film.olumsuz or 0 }} olumsuz</span>
+        </div>
+        <div class="monitor-alt">{{ t }} yorumdan
+          {% if film.imdb_puan %} · IMDb {{ film.imdb_puan|ondalik }}/10{% endif %}</div>
+      {% else %}
+        <div class="monitor-alt">Henüz yorum yok.</div>
+      {% endif %}
+    </div>
+
+    {% if konular %}
+    <div class="panel konular" style="margin-top:18px" data-belir>
+      <div class="ust-yazi">Seyirci neyi sevdi?</div>
+      {% for k in konular|sort(attribute='toplam', reverse=true) %}
+        <div class="konu">
+          <div class="konu-ust"><b>{{ k.ad }}</b><span class="kucuk">%{{ (k.oran * 100)|round|int }} olumlu · {{ k.toplam }} yorum</span></div>
+          <div class="nabiz" role="img" aria-label="{{ k.olumlu }} olumlu, {{ k['nötr'] }} nötr, {{ k.olumsuz }} olumsuz">
+            {% if k.olumlu %}<span class="o" style="width: {{ k.olumlu / k.toplam * 100 }}%" data-ipucu="%{{ (k.olumlu / k.toplam * 100)|round|int }} olumlu · {{ k.olumlu }} yorum"></span>{% endif %}
+            {% if k['nötr'] %}<span class="n" style="width: {{ k['nötr'] / k.toplam * 100 }}%" data-ipucu="%{{ (k['nötr'] / k.toplam * 100)|round|int }} nötr · {{ k['nötr'] }} yorum"></span>{% endif %}
+            {% if k.olumsuz %}<span class="s" style="width: {{ k.olumsuz / k.toplam * 100 }}%" data-ipucu="%{{ (k.olumsuz / k.toplam * 100)|round|int }} olumsuz · {{ k.olumsuz }} yorum"></span>{% endif %}
+          </div>
+        </div>
+      {% endfor %}
+      <p class="kucuk konu-not">Yorumlardaki cümleler konu kelimesine göre ayrılıp modele tek tek soruldu. Yaklaşık bir analizdir.</p>
+    </div>
+    {% endif %}
+  </aside>
+</div>
+{% endblock %}

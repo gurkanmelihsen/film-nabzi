@@ -1,0 +1,8 @@
+.git
+.env
+veri/
+modeller/
+ekran_goruntuleri/
+*.pdf
+**/__pycache__
+egitim/Dockerfile

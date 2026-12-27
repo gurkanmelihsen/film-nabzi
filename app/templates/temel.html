@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block baslik %}Film Nabzı{% endblock %} · Film Nabzı</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='stil.css') }}">
+  <script>
+    // Animasyonlar yalnızca JavaScript açıkken ve kullanıcı "hareketi azalt" demediyse çalışır;
+    // aksi hâlde içerik doğrudan görünür.
+    (function (k) {
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      k.classList.add("hareket");
+      var ilk = true;
+      try { ilk = !sessionStorage.getItem("fn-acilis"); } catch (e) {}
+      if (location.pathname === "/" && !location.search && ilk) {
+        k.classList.add("acilista");
+        setTimeout(function () { k.classList.remove("acilista"); }, 4000);  // güvenlik: perde hiç gelmezse
+      }
+    })(document.documentElement);
+  </script>
+  <script src="{{ url_for('static', filename='gecis.js') }}"></script>
+  {% block bas %}{% endblock %}
+  <script src="{{ url_for('static', filename='hareket.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='nabiz.js') }}" defer></script>
+</head>
+<body>
+<header class="ust">
+  <div class="kap">
+    <a class="logo" href="{{ url_for('kullanici.katalog') }}"><svg class="logo-ekg" viewBox="0 0 34 16" aria-hidden="true"><path d="M0 9 H9 L11 7 L13 9 H15 L17 1 L19.5 15 L22 6 L23.5 9 H34"/></svg>Film Nabzı</a>
+    <nav class="menu" aria-label="Ana menü">
+      <a href="{{ url_for('kullanici.katalog') }}" {% if request.endpoint == 'kullanici.katalog' %}class="aktif"{% endif %}>Katalog</a>
+      {% if admin_mi %}
+        <a href="{{ url_for('admin.panel') }}" {% if request.endpoint == 'admin.panel' %}class="aktif"{% endif %}>Rapor</a>
+        <a href="{{ url_for('admin.yorumlar') }}" {% if request.endpoint == 'admin.yorumlar' %}class="aktif"{% endif %}>Yorumlar</a>
+        <a href="{{ url_for('admin.model') }}" {% if request.endpoint == 'admin.model' %}class="aktif"{% endif %}>Model</a>
+        <a href="{{ url_for('admin.filmler') }}" {% if request.endpoint == 'admin.filmler' %}class="aktif"{% endif %}>Filmler</a>
+        <a href="{{ url_for('admin.altyapi_ekrani') }}" {% if request.endpoint == 'admin.altyapi_ekrani' %}class="aktif"{% endif %}>Altyapı</a>
+        <form method="post" action="{{ url_for('admin.cikis') }}" style="display:inline">
+          <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+          <button>Çıkış</button>
+        </form>
+      {% else %}
+        <a href="{{ url_for('admin.giris') }}">Yönetici</a>
+      {% endif %}
+    </nav>
+  </div>
+</header>
+<main class="kap">
+  {% for kategori, mesaj in get_flashed_messages(with_categories=true) %}
+    <div class="bildirim {{ kategori }}" role="status">{{ mesaj }}</div>
+  {% endfor %}
+  {% block icerik %}{% endblock %}
+</main>
+<footer class="alt-bilgi">
+  <div class="kap">Film Nabzı · Sanallaştırma Platform Yönetimi dönem projesi ·
+    {% if afis_klasoru_dolu %}Afişler Wikipedia'dan alınmıştır; telif hakları ilgili yapım şirketlerine aittir ve ticari olmayan bu eğitim projesinde yalnızca tanıtım amacıyla kullanılmıştır. Afişi bulunamayan filmler için tipografik afiş çizilir.{% else %}Afişler türüne göre otomatik çizilir.{% endif %}
+    {% if imdb_bilgisi %}<br>IMDb puanları: Information courtesy of IMDb (<a href="https://www.imdb.com" rel="noopener">www.imdb.com</a>). Used with permission. IMDb'nin kişisel ve ticari olmayan kullanım için yayımladığı veri setinden, {{ imdb_bilgisi.tarih }} tarihli.{% if imdb_bilgisi.top250_tarih %} Top 250 sıraları IMDb'nin {{ imdb_bilgisi.top250_tarih }} tarihli listesinden.{% endif %}{% endif %}</div>
+</footer>
+</body>
+</html>

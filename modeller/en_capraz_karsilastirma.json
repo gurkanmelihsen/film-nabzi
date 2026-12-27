@@ -1,0 +1,48 @@
+[
+  {
+    "model": "SST-5 modeli",
+    "test": "SST-5 testi (kısa eleştirmen cümleleri)",
+    "adet": 1821,
+    "dogruluk": 0.8133,
+    "makro_f1": 0.8133,
+    "notr_deme_orani": 0.0818
+  },
+  {
+    "model": "SST-5 modeli",
+    "test": "IMDb testi (uzun izleyici yorumları)",
+    "adet": 24799,
+    "dogruluk": 0.7766,
+    "makro_f1": 0.7712,
+    "notr_deme_orani": 0.0159
+  },
+  {
+    "model": "IMDb modeli",
+    "test": "SST-5 testi (kısa eleştirmen cümleleri)",
+    "adet": 1821,
+    "dogruluk": 0.7869,
+    "makro_f1": 0.7866,
+    "notr_deme_orani": null
+  },
+  {
+    "model": "IMDb modeli",
+    "test": "IMDb testi (uzun izleyici yorumları)",
+    "adet": 24799,
+    "dogruluk": 0.9096,
+    "makro_f1": 0.9096,
+    "notr_deme_orani": null
+  },
+  {
+    "model": "SST-5 modeli",
+    "test": "IMDb testi, ilk 25 kelime",
+    "adet": 24799,
+    "dogruluk": 0.6466,
+    "makro_f1": 0.6417
+  },
+  {
+    "model": "IMDb modeli",
+    "test": "IMDb testi, ilk 25 kelime",
+    "adet": 24799,
+    "dogruluk": 0.731,
+    "makro_f1": 0.7307
+  }
+]
